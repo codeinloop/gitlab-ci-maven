@@ -1,0 +1,13 @@
+Release $CI_COMMIT_TAG of components repository $CI_PROJECT_PATH.
+
+See the [CHANGELOG](CHANGELOG.md) for what changes happened in this release.
+
+## Usage
+
+You can use the Maven CI/CD component from the CI/CD catalog using:
+
+```yaml
+(🚧 *This section is work in progress*)
+```
+
+See the [README.md](README.md) for more usage examples.
