@@ -1,48 +1,72 @@
+Aqui está o markdown atualizado em inglês:
+
+---
+
 # Maven CI/CD Component
 
-This project is home to the **Maven CI/CD component** and it's related assets
+This project is home to the **Maven CI/CD component** and its related assets.
 
-**Note**: Please make sure to use a released version of this CI/CD component.
-You find all releases on the [Releases Overview Page](https://gitlab.com/codeinloop/components/maven/-/releases).
+**Note**: Please make sure to use a released version of this CI/CD component. You can find all releases on the [Releases Overview Page](https://gitlab.com/codeinloop/components/maven/-/releases).
 
 [[_TOC_]]
 
 ## Usage
-(🚧 *This section is work in progress*)
 
----
+To use the Maven CI/CD component, you can include the templates in your pipeline as follows:
 
+```yaml
+include:
+  - component: $CI_SERVER_FQDN/codeinloop/components/maven/full-pipeline@$CI_COMMIT_SHA
+    inputs:
+      build_as: 'build'
+      build_stage: 'build'
+      test_as: 'test'
+      test_stage: 'test'
+      jdk_image: 'maven:3.9.8-eclipse-temurin-21-alpine'
+      maven_cli: './mvnw'
+      maven_opts: " -Dhttps.protocols=TLSv1.2 -Dmaven.repo.local=$CI_PROJECT_DIR/$__CACHE_KEY_HACK -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
+      maven_cli_opts: "--batch-mode --errors --fail-at-end --show-version --no-transfer-progress -DinstallAtEnd=true -DdeployAtEnd=true"
+      build_maven_args: 'package -DskipTests'
+      test_maven_args: 'test -Dmaven.install.skip=true'
+      m2_dir: '.m2/repository'
+      target_dir: 'target'
+```
+
+Refer to the [README.md](README.md) for more usage examples.
 
 ### Job Templates
 
-(🚧 *This section is work in progress*)
+The job templates are designed to simplify the build and test processes for your Maven projects. Below is an example of how you can configure your jobs:
 
+```yaml
+include:
+  - local: /templates/build.yml
+    inputs:
+      as: $[[ inputs.build_as ]]
+      stage: $[[ inputs.build_stage ]]
+      jdk_image: $[[ inputs.jdk_image ]]
+      maven_cli: $[[ inputs.maven_cli ]]
+      maven_opts: $[[ inputs.maven_opts ]]
+      maven_cli_opts: $[[ inputs.maven_cli_opts ]]
+      maven_args: $[[ inputs.build_maven_args ]]
+      m2_dir: $[[ inputs.m2_dir ]]
+      target_dir: $[[ inputs.target_dir ]]
+
+```
 
 ### Inputs
 
-Please checkout the individual templates for the input definitions.
-The [catalog page](https://gitlab.com/explore/catalog/codeinloop/components/maven)
-beautifully renders the inputs for each templates - check it out!
+Please check the individual templates for input definitions. The [catalog page](https://gitlab.com/explore/catalog/codeinloop/components/maven) beautifully renders the inputs for each template - check it out!
 
 <RENDER>
 
-### Variables
-
-(🚧 *This section is work in progress*)
-
-### Install additional tools
-
-(🚧 *This section is work in progress*)
-
 ### Best Practices
 
-(🚧 *This section is work in progress*)
+(🚧 *This section is a work in progress*)
 
 ## Releases & Versioning
 
-This project currently releases tagged commits.
-An overview of releases can be found on the [Releases page](https://gitlab.com/codeinloop/components/maven/-/releases)
-and a Changelog can be found [here](CHANGELOG.md).
+This project currently releases tagged commits. An overview of releases can be found on the [Releases page](https://gitlab.com/codeinloop/components/maven/-/releases), and a Changelog can be found [here](CHANGELOG.md).
 
 Each release is accessible in the [CI/CD Catalog](https://gitlab.com/explore/catalog).
 
@@ -50,7 +74,10 @@ Each release is accessible in the [CI/CD Catalog](https://gitlab.com/explore/cat
 
 The component release versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
-
 ## Contributing
 
 See the [CONTRIBUTING.md](CONTRIBUTING.md) guide.
+
+---
+
+Let me know if there's anything else you need!
