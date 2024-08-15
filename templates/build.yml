@@ -53,4 +53,5 @@ spec:
   image:
     name: '$[[ inputs.jdk_image ]]'
   script:
+    - echo "$MAVEN_ARGS"
     - "$[[ inputs.maven_cli ]] $MAVEN_ARGS"

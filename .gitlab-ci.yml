@@ -6,11 +6,12 @@ workflow:
     - if: $CI_COMMIT_REF_PROTECTED == "true"
 
 include:
-  - component: $CI_SERVER_FQDN/codeinloop/components/maven/build@$CI_COMMIT_SHA
+  - component: $CI_SERVER_FQDN/codeinloop/components/maven/full-pipeline@$CI_COMMIT_SHA
     inputs:
-      as: 'build'
-      stage: 'build'
-
+      build_as: 'build'
+      build_stage: 'build'
+      test_as: 'test'
+      test_stage: 'test'
 stages:
   - build
   - test

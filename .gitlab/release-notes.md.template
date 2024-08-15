@@ -7,7 +7,21 @@ See the [CHANGELOG](CHANGELOG.md) for what changes happened in this release.
 You can use the Maven CI/CD component from the CI/CD catalog using:
 
 ```yaml
-(🚧 *This section is work in progress*)
+include:
+  - component: $CI_SERVER_FQDN/codeinloop/components/maven/full-pipeline@$CI_COMMIT_SHA
+    inputs:
+      build_as: 'build'
+      build_stage: 'build'
+      test_as: 'test'
+      test_stage: 'test'
+      jdk_image: 'maven:3.9.8-eclipse-temurin-21-alpine'
+      maven_cli: './mvnw'
+      maven_opts: " -Dhttps.protocols=TLSv1.2 -Dmaven.repo.local=$CI_PROJECT_DIR/$__CACHE_KEY_HACK -Dorg.slf4j.simpleLogger.showDateTime=true -Djava.awt.headless=true"
+      maven_cli_opts: "--batch-mode --errors --fail-at-end --show-version --no-transfer-progress -DinstallAtEnd=true -DdeployAtEnd=true"
+      build_maven_args: 'package -DskipTests'
+      test_maven_args: 'test -Dmaven.install.skip=true'
+      m2_dir: '.m2/repository'
+      target_dir: 'target'
 ```
 
 See the [README.md](README.md) for more usage examples.
